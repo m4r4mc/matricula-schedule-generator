@@ -1,0 +1,13 @@
+/* Estilos reservados para los controles de prioridad insertados por la extensión. */
+.tec-schedule-priority {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: 10px;
+  font: inherit;
+  vertical-align: middle;
+}
+
+.tec-schedule-priority select {
+  max-width: 5rem;
+}
