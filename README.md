@@ -1,61 +1,54 @@
 # TEC Schedule Generator
 
-Extensión de Microsoft Edge para integrar un generador de combinaciones de horario directamente en el sistema de matrícula del Instituto Tecnológico de Costa Rica (TEC).
+Extensión para Microsoft Edge que permite generar combinaciones de horarios universitarios a partir de los grupos disponibles en el sistema de matrícula del Tecnológico de Costa Rica (TEC).
 
-## Estructura
+## ¿Qué es?
 
-```text
-tec-matricula-schedule-generator/
-├── manifest.json
-├── README.md
-├── content/
-│   ├── content.js
-│   ├── content.css
-│   └── observer.js
-├── scheduler/
-│   ├── scheduler.js
-│   ├── conflicts.js
-│   ├── priorities.js
-│   └── constants.js
-├── exporters/
-│   ├── excel.js
-│   └── html.js
-└── assets/
-    └── icons/
-```
+TEC Schedule Generator es una herramienta diseñada para facilitar la planificación de horarios durante el proceso de matrícula.
 
-### `manifest.json`
-Define la extensión Manifest V3, sus permisos y las páginas del TEC donde puede ejecutarse.
+Permite asignar niveles de prioridad a los distintos grupos de cada curso y generar alternativas de horarios que respeten la disponibilidad del estudiante y eviten conflictos entre lecciones.
 
-### `content/content.js`
-Punto de integración con Control U. Será responsable de identificar cursos y grupos, insertar los controles de prioridad y mantener sincronizadas las selecciones.
+## ¿Cómo funciona?
 
-### `content/observer.js`
-Observa cambios dinámicos en la página. Se espera que Control U cargue o despliegue grupos después de la carga inicial; `MutationObserver` permitirá detectar esos elementos y procesarlos sin duplicar controles.
+1. **Selección de grupos:** identifica los grupos disponibles para los cursos en el sistema de matrícula.
+2. **Asignación de prioridades:** permite establecer un nivel de interés del 1 al 10 para cada grupo.
+3. **Generación de combinaciones:** analiza las distintas posibilidades y descarta aquellas que presentan conflictos de horario.
+4. **Organización de resultados:** ordena las alternativas según las prioridades asignadas.
+5. **Exportación:** permite consultar y guardar los horarios generados en formatos compatibles.
 
-### `content/content.css`
-Estilos de los controles agregados por la extensión. Deben integrarse visualmente sin ocultar ni desplazar de forma problemática los controles originales.
+La extensión funciona directamente desde la página de matrícula, sin necesidad de ingresar manualmente los cursos en una plataforma externa.
 
-### `scheduler/constants.js`
-Configuración compartida: días de la semana, convenciones de horas y reglas horarias confirmadas para los cursos del TEC. No se deben inventar bloques; se migrarán desde el proyecto original y se validarán.
+## Instalación
 
-### `scheduler/conflicts.js`
-Funciones puras para determinar si dos grupos se traslapan. Debe contemplar día, hora de inicio y hora de finalización, así como los casos de límites contiguos (por ejemplo, una clase que termina exactamente cuando inicia otra).
+1. Descargue el repositorio desde **Code → Download ZIP**.
+2. Extraiga el contenido del archivo ZIP.
+3. Abra Microsoft Edge y acceda a `edge://extensions/`.
+4. Active el **Modo de desarrollador**.
+5. Seleccione **Cargar descomprimida**.
+6. Seleccione la carpeta del proyecto que contiene el archivo `manifest.json`.
 
-### `scheduler/priorities.js`
-Calcula la puntuación de una combinación utilizando las prioridades asignadas a los grupos. La fórmula final debe definirse explícitamente y probarse.
+Una vez instalada, la extensión estará disponible al ingresar al sistema de matrícula del TEC.
 
-### `scheduler/scheduler.js`
-Genera combinaciones de grupos. Debe evitar seleccionar dos grupos del mismo curso en una misma combinación, comprobar conflictos y permitir ordenar las alternativas por preferencia.
+## Uso
 
-### `exporters/excel.js`
-Genera un archivo Excel con las combinaciones y los datos de cada grupo. La biblioteca de exportación se decidirá al implementar esta etapa.
+1. Ingrese al sistema de matrícula.
+2. Consulte los cursos y despliegue sus grupos disponibles.
+3. Asigne una prioridad a cada grupo según su preferencia.
+4. Genere las combinaciones de horarios.
+5. Revise las alternativas y exporte el resultado que mejor se adapte a sus necesidades.
 
-### `exporters/html.js`
-Genera una página HTML descargable con calendarios semanales y comparación de combinaciones.
+## Enlaces útiles
 
+- [Sistema de matrícula del TEC (Control U)](https://tec-appsext.itcr.ac.cr/Matricula/frmMatricula.aspx)
+- [Repositorio del proyecto en GitHub](https://github.com/m4r4mc/tec-matricula-schedule-generator)
 
+## Consideraciones
 
+- La extensión está diseñada para asistir en la planificación de la matrícula.
+- No realiza matrículas ni modifica transacciones oficiales del sistema del TEC.
+- Las preferencias se utilizan para generar alternativas de horarios.
+- Su funcionamiento depende de la disponibilidad y estructura de la información presentada en el sistema de matrícula.
 
+## Estado del proyecto
 
-
+Proyecto en desarrollo.
