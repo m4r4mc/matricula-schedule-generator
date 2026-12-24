@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "TEC Schedule Generator",
+  "version": "0.1.0",
+  "description": "Selecciona grupos de matrícula del TEC por prioridad y genera combinaciones de horario.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://tec-appsext.itcr.ac.cr/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://tec-appsext.itcr.ac.cr/Matricula/*"],
+      "js": ["content/observer.js", "content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

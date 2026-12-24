@@ -1,0 +1,9 @@
+# Sistema operativo / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Dependencias y artefactos futuros
+node_modules/
+dist/
+*.log
