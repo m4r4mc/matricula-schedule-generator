@@ -4,11 +4,7 @@
   text-align: center;
   white-space: nowrap;
 }
-
-.tec-schedule-priority-heading {
-  font-weight: 600;
-}
-
+.tec-schedule-priority-heading { font-weight: 600; }
 .tec-schedule-priority-select {
   box-sizing: border-box;
   min-width: 64px;
@@ -21,7 +17,6 @@
   font: inherit;
   cursor: pointer;
 }
-
 .tec-schedule-priority-select:focus {
   outline: 2px solid #1683b8;
   outline-offset: 1px;
