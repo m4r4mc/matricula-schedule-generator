@@ -1,4 +1,4 @@
-// Arma el .xlsx con una hoja por horario. Usa DIAS, hora y datos de resultados.js.
+//xlsx, una hoja por horario, datos del js
 function crearExcel(opciones, total, color) {
   const borde = { style: "thin", color: { rgb: "D5DDE6" } };
   const celda = (v, fondo, negrita) => ({ v: v ?? "", t: "s", s: {
@@ -26,7 +26,7 @@ function crearExcel(opciones, total, color) {
       filas.push(fila);
     }
 
-    // Columnas de la tabla en el orden del Excel de referencia, con el resto al final.
+    //columnas
     const orden = [0, 1, 2, 3, 10, 4, 5, 6, 7, 8, 9];
     filas.push([], []);
     const inicioTabla = filas.length;
