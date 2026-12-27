@@ -1,7 +1,7 @@
 # TEC Horarios
 
 Extensión para Microsoft Edge: marque del 1 al 10 los grupos que le interesan en la matrícula del TEC y genere horarios sin choques.
-No matricula ni modifica nada en el sistema.
+No matricula ni modifica nada en el sistema. No es oficial.
 
 ## Instalación
 1. Descargue y descomprima el proyecto.
