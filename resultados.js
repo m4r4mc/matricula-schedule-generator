@@ -43,6 +43,7 @@ function pintar(grupos) {
   }
   const cursos = unicos(grupos.map((g) => g.idMateria)).sort();
   const color = (g) => COLORES[cursos.indexOf(g.idMateria) % COLORES.length];
+  actual.color = color;
   const aviso = (esEjemplo ? "<p><b>Ejemplo con datos inventados.</b></p>" : "") +
     (actual.cortado ? "<p>Hay demasiadas combinaciones y no se revisaron todas. Marque menos grupos.</p>" : "") +
     (grupos.some((g) => !g.reuniones.length) ? "<p>Ojo: los grupos sin horario legible no salen en la cuadrícula ni se revisa si chocan.</p>" : "");
@@ -82,11 +83,8 @@ $("html").onclick = () => {
   bajar("horarios.html", `<!doctype html><meta charset="utf-8"><title>Mis horarios</title>${document.querySelector("style").outerHTML}<h1>Mis horarios</h1>${$("vista").outerHTML}<main>${$("salida").innerHTML}</main>`, "text/html");
 };
 
-$("csv").onclick = () => {
-  const celda = (v) => `"${String(v).replace(/"/g, '""')}"`;
-  const filas = [["Opción", ...columnas], ...actual.opciones.flatMap((o, i) => o.grupos.map((g) => [i + 1, ...datos(g)]))];
-  // BOM y punto y coma para que Excel en español abra bien tildes y columnas.
-  bajar("horarios.csv", "\ufeff" + filas.map((f) => f.map(celda).join(";")).join("\r\n"), "text/csv");
+$("excel").onclick = () => {
+  if (actual.opciones.length) XLSX.writeFile(crearExcel(actual.opciones, actual.total, actual.color), "horarios.xlsx");
 };
 
 $("ejemplo").onclick = () => {
