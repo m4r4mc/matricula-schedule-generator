@@ -1,4 +1,4 @@
-// Solo lee lo que la página ya muestra. No matricula ni hace consultas al sistema.
+//Solo lee lo que la página ya muestra
 (() => {
   "use strict";
   const DIAS = { lunes:1, lun:1, l:1, martes:2, mar:2, k:2, miercoles:3, mie:3, m:3,
@@ -26,7 +26,7 @@
     return lista;
   }
 
-  // Una escritura a la vez, para que dos cambios seguidos no se pisen.
+  //Una escritura a la vez
   let cola = Promise.resolve();
   const cambiar = (fn) => (cola = cola.then(async () => {
     const { grupos = {} } = await chrome.storage.local.get("grupos");
@@ -75,7 +75,7 @@
         celda.append(caja);
       });
     });
-    // Actualiza cupo y demás datos de los grupos ya marcados, solo si cambiaron.
+    //Actualiza cupo y demás datos de los grupos ya marcados, solo si cambiaron
     if (frescos.length) cambiar((g) => {
       let hubo = false;
       for (const [clave, datos] of frescos) {
@@ -89,7 +89,7 @@
 
   const boton = document.createElement("button");
   boton.id = "tech-generar";
-  boton.type = "button"; // sin esto enviaría el formulario de la página
+  boton.type = "button"; //sin esto enviaría el formulario de la página
   boton.textContent = "Generar horarios";
   boton.addEventListener("click", () => chrome.runtime.sendMessage("abrir-horarios"));
   document.body.append(boton);
