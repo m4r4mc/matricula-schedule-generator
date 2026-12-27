@@ -1,4 +1,4 @@
-// Combina un grupo por curso, sin choques. Si no caben todos, deja cursos por fuera.
+//combina los cursos, nota: si no caben todos entonces se dejan por fuera
 const chocan = (a, b) => a.reuniones.some((x) => b.reuniones.some((y) =>
   x.dia === y.dia && x.inicio < y.fin && y.inicio < x.fin));
 
@@ -11,7 +11,7 @@ function generar(grupos, maximo = 30) {
     if (++pasos > 300000) { cortado = true; return; }
     if (i === cursos.length) {
       if (!elegidos.length) return;
-      // Descarta las parciales a las que todavía les cabe otro curso.
+      //Descarta las parciales
       const sobra = cursos.some((c) => !elegidos.some((e) => e.idMateria === c[0].idMateria) &&
         c.some((g) => elegidos.every((e) => !chocan(e, g))));
       if (sobra) return;
